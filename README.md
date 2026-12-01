@@ -57,8 +57,8 @@ From this assignment I gained experience using Quarto to combine R code to make 
 These skills can be helpful for future data science projects, research papers, and professional reports that require clear, organized, and reproducible presentations of data and visualizations.
 
 Here are the results from the bar graphs of the number of vaccinated and unvaccinated observations compared within each age group and the mortality rates within each age group compared with vaccinated and unvaccinated observations:
-<img width="608" height="356" alt="image" src="https://github.com/user-attachments/assets/35c60e65-e36c-4273-b6ea-532bcc9c07ac" />
-<img width="615" height="410" alt="image" src="https://github.com/user-attachments/assets/49e124fa-b463-48c1-8038-05e891a6d5b2" />
+* <img width="608" height="356" alt="image" src="https://github.com/user-attachments/assets/35c60e65-e36c-4273-b6ea-532bcc9c07ac" />
+* <img width="615" height="410" alt="image" src="https://github.com/user-attachments/assets/49e124fa-b463-48c1-8038-05e891a6d5b2" />
 
 # Contact
 
@@ -66,7 +66,7 @@ Here are the results from the bar graphs of the number of vaccinated and unvacci
 
 For questions regarding this project, feel free to contact me through my Penn State email.
 
-- Email: ijc5256@psu.edu
+Email: ijc5256@psu.edu
 
 
 
