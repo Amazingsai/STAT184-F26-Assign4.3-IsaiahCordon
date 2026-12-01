@@ -1,0 +1,225 @@
+---
+title: "Assignment #4.1-Creating a Quarto Document"
+author: "Isaiah Cordon, Chuck Norris"
+format: 
+  pdf: 
+    toc: true
+    number-sections: true
+    number-depth: 5
+    fig-align: center
+    cap-location: top
+    geometry: 
+      - top=1in
+      - left=1in
+      - right=1in
+      - bottom=1in
+    colorlinks: true
+editor: visual
+date: "Nov. 11, 2026"
+date-modified: now
+---
+
+## Prompt
+
+The year is 2021. Now that millions of people have been vaccinated and
+
+subsequently infected by COVID, the FDA is re-investigating the efficacy of the
+
+vaccine. As an analyst at the FDA, you are tasked with answering the question -
+
+does the COVID vaccine reduce the mortality rate of COVID infection?
+
+(We are keeping the analysis limited to this data set.)
+
+## Loading Packages and Data
+
+### Loading Packages
+
+```{r}
+
+#| label: loading-packages
+
+# Load packages used for the figures and tables
+library(ggplot2)
+library(dplyr)
+library(tidyr)
+library(kableExtra)
+library(knitr)
+```
+
+### Loading the Data
+
+```{r}
+#| label: Loading-covid-data
+
+#load the data
+data <- read.csv("C:/Users/isaia/OneDrive/All HW/Stat 184 HW/covid_dataset.csv")
+```
+
+The COVID-19 vaccine dataset contains observations of `r nrow(data)` individuals, `r sum(data$outcome == "death")` of whom died and `r sum(data$outcome != "death")` of whom had a different recorded outcome.
+
+```{r}
+#| label: Looking-at-covid-data
+#Looking at the data from the first few records and getting a summary
+head(data)
+summary(data)
+```
+
+## Mortality Rates by Vaccine Table
+
+Calculates the number of observations, the number of deaths, and the mortality rate for each vaccination group.
+
+```{r}
+
+#| label: tbl-mortality-by-vaccination
+#| tbl-cap: "Mortality rate by vaccination status"
+
+
+#frequency table to inspect vaccination and outcomes.
+table(data$vaccine_status, data$outcome)
+
+
+# Compute counts and death proportions then displaying the summary in the PDF
+mortality_rates_vaccine <- data %>%
+  group_by(vaccine_status) %>%
+  summarize(
+    Total = n(),
+    Deaths = sum(outcome == "death"),
+    `Mortality Rate` = Deaths / Total
+  ) %>%
+  kable(
+    col.names = c("Vaccine Status", "Sample Size", "Deaths", "Mortality Rate")
+  ) %>%
+  kable_classic()
+
+mortality_rates_vaccine
+```
+
+## Mortality Rate by Age Table
+
+calculates the number of observations, the number of deaths, and the mortality rate for each Age group.
+
+```{r}
+#| label: tbl-mortality-by-age
+#| tbl-cap: "Mortality rate by age group"
+
+#Calculating mortality rates within age groups then having formatted table of the summaries.
+mortality_rate_age <- data %>%
+  select(age_group, outcome) %>%
+  group_by(age_group) %>%
+  summarize(
+    Total = n(),
+    Deaths = sum(outcome == "death"),
+    mortality_Rate = Deaths / Total
+  ) %>%
+  kable(
+    col.names = c("Age Group", "Sample Size", "Deaths", "Mortality Rate")
+  ) %>%
+  kable_classic()
+
+mortality_rate_age
+```
+
+## Vaccine Status and Age Group Applications
+
+Next, the number of vaccinated and unvaccinated observations are compared within each age group.
+
+```{r}
+#| label: Applications-by-vaccine
+
+#Counting people in every age group and vaccination category.
+applications_vaccine_status_age <- data %>%
+  select(age_group, vaccine_status) %>%
+  group_by(age_group, vaccine_status) %>%
+  summarize(
+    Total = n()
+  )
+```
+
+### **Bar graph**
+
+It then gets made into a bar graph
+
+```{r}
+#| label: fig-population-by-age-vaccine
+#| fig-cap: "Study population by age group and vaccination status"
+#| fig-alt: " Bar graph showing the number of study records in each age group."
+#| fig-width: 7
+#| fig-height: 4.2
+#| fig-pos: "H"
+#Making bars to compare group sizes.
+ggplot(applications_vaccine_status_age, aes(x = age_group, y = Total, fill = vaccine_status)) +
+  geom_bar(stat = "identity", position = "dodge") +
+  labs(
+       x = "Age Group", 
+       y = "Frequency",
+       fill = "Vaccine Status") +
+  theme_minimal()
+```
+
+## Mortality rates by Vaccine Status and Age 
+
+The mortality rates within each age group are compared and vaccinated and unvaccinated observations are separated.
+
+```{r}
+#| label: Looking-at-age-vaccine-mortality
+#Calculating age-by-vaccination death rates and viewing the data
+mortality_rates_vaccine_status_age <- data %>%
+  group_by(age_group, vaccine_status) %>%
+  summarize(
+    Total = n(),
+    Deaths = sum(outcome == "death"),
+    mortality_Rate = Deaths / Total
+  )
+
+head(mortality_rates_vaccine_status_age)
+```
+
+### **Bar Graph**
+
+It then gets made into a bar graph
+
+```{r}
+#| label: fig-mortality-by-age-vaccine
+#| fig-cap: "Mortality Rates by Age and Vaccine Status"
+#| fig-alt: "Bar graph showing COVID-19 mortality rates by age group and vaccination status"
+#| fig-width: 7
+#| fig-height: 4.2
+#| fig-pos: "H"
+
+# Making bars to compare the spread between vaccine status rates within each age group.
+ggplot(mortality_rates_vaccine_status_age, aes(x = age_group, y = mortality_Rate, fill = vaccine_status)) +
+  geom_bar(stat = "identity", position = "dodge") +
+  labs(
+       x = "Age Group", 
+       y = "Mortality Rate",
+       fill = "Vaccine Status"
+  ) +
+  theme_minimal()
+```
+
+## Conclusion
+
+The tables and plots explain what the data show about differences in mortality by vaccination status and age. We can conclude the differences in observed mortality cannot by themselves establish that vaccination caused the differences. Also, the analysis also does not estimate the vaccine's effect on the risk of becoming infected either.
+
+## References
+
+For more infotmation on COVID-19 vaccines beyond te dataset, use the link [Centers for Disease Control and Prevention's COVID-19 vaccine information](https://www.cdc.gov/vaccines/covid-19/info-by-product/)
+
+Image of COVID-19 Vaccinations
+
+[![](images/Vaccinations.png)](https://www.washingtonpost.com/health/2024/08/22/new-coronavirus-vaccine-covid/)
+
+Fenit Nirappil. (2024, August 22). *New Novavax, mRNA coronavirus vaccines are approved. Here’s what to know.* Washington Post; The Washington Post. https://www.washingtonpost.com/health/2024/08/22/new-coronavirus-vaccine-covid/Code Appendix
+
+{{< pagebreak >}}
+
+## Code Appendix
+
+```{r}
+#| label: codeAppend
+#| ref-label: !expr knitr::all_labels()
+#| echo: true
+#| eval: false
+
+```
