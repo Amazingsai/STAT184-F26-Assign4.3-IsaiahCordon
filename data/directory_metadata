@@ -1,0 +1,4 @@
+This folder contains the covid dataset CSV file used for data analysis and visualization for assignment 4.1 Creating a Quarto document. 
+The dataset serves as the only primary data source for the quarto document. 
+The dataset is stored locally as well and is not included in the remote GitHub repository using the .gitignore file. 
+Overall, this directory helps organize the data separately from its scripts and documentation.
