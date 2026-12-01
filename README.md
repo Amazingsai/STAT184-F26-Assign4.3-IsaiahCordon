@@ -3,6 +3,7 @@ This repository demonstrates the use of Quarto for data analysis and documentati
 
 The assignment presents the statistical information using tables, Bar graphs, and an example image of covid vaccinations.
 
+
 # Implementation
 ## Data Analysis
 The COVID dataset was grouped by vaccination status to calculate the total number of observations, deaths, and mortality rates for each group. The results were then presented using formatted tables and data visualizations.
@@ -45,4 +46,19 @@ This code chunk gives a bar chart of vaccine status and age group applications, 
   
 ## Challenges
 One challenge I encountered during this assignment was trying to render the Quarto document into a PDF but failed to due to a lot of missing LaTeX packages. It was resolved by installing TinyTeX and rendering the document again.
+
+
+# Conclusion
+
+This assignment helped me learn how to make Quarto documents to present R scripts in a presentable format. Using tables and visualizations helped present the statistical information in a more understandable and organized way.
+
+From this assignment I gained experience using Quarto to combine R code to make written explanations into a single reproducible PDF document. I also learned how to customize document formatting, create cross-references, and troubleshoot the PDF rendering issues.
+
+These skills can be helpful for future data science projects, research papers, and professional reports that require clear, organized, and reproducible presentations of data and visualizations.
+
+Here are the results from the bar graphs of the number of vaccinated and unvaccinated observations compared within each age group and the mortality rates within each age group compared with vaccinated and unvaccinated observations:
+<img width="608" height="356" alt="image" src="https://github.com/user-attachments/assets/35c60e65-e36c-4273-b6ea-532bcc9c07ac" />
+<img width="615" height="410" alt="image" src="https://github.com/user-attachments/assets/49e124fa-b463-48c1-8038-05e891a6d5b2" />
+
+
 
