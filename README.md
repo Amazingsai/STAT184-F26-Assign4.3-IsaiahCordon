@@ -60,5 +60,13 @@ Here are the results from the bar graphs of the number of vaccinated and unvacci
 <img width="608" height="356" alt="image" src="https://github.com/user-attachments/assets/35c60e65-e36c-4273-b6ea-532bcc9c07ac" />
 <img width="615" height="410" alt="image" src="https://github.com/user-attachments/assets/49e124fa-b463-48c1-8038-05e891a6d5b2" />
 
+# Contact
+
+**Isaiah Cordon**
+
+For questions regarding this project, feel free to contact me through my Penn State email.
+
+- Email: ijc5256@psu.edu
+
 
 
