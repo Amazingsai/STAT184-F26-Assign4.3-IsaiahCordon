@@ -13,8 +13,8 @@ The Quarto document was configured to generate a PDF containing numbered section
 ## The YAML Header
 I added key elements to the Quarto document to specify the metadata and output file specifications using the YAML Header.
 like implementing the title and author of the document:
-title: "Assignment #4.1-Creating a Quarto Document"
-author: "Isaiah Cordon, Chuck Norris"
+* title: "Assignment #4.1-Creating a Quarto Document"
+* author: "Isaiah Cordon, Chuck Norris"
 
 ## R Packages
 ggplot2 – Creates data visualizations.
@@ -27,21 +27,21 @@ kableExtra – Improves the appearance and formatting of tables.
 Each code chunk has elements like labels and captions for each visualization like tables and figures. Each element can make the visualizations look organized, clean, and informative.
 
 This code chunk gives a bar chart of vaccine status and age group applications, it uses labels, captions, alternative text, width, height, and position:
-{r}
-#| label: fig-population-by-age-vaccine
-#| fig-cap: "Study population by age group and vaccination status"
-#| fig-alt: " Bar graph showing the number of study records in each age group."
-#| fig-width: 7
-#| fig-height: 4.2
-#| fig-pos: "H"
-#Making bars to compare group sizes.
-ggplot(applications_vaccine_status_age, aes(x = age_group, y = Total, fill = vaccine_status)) +
-  geom_bar(stat = "identity", position = "dodge") +
-  labs(
+* {r}
+* #| label: fig-population-by-age-vaccine
+* #| fig-cap: "Study population by age group and vaccination status"
+* #| fig-alt: " Bar graph showing the number of study records in each age group."
+* #| fig-width: 7
+* #| fig-height: 4.2
+* #| fig-pos: "H"
+* #Making bars to compare group sizes.
+* ggplot(applications_vaccine_status_age, aes(x = age_group, y = Total, fill = vaccine_status)) +
+  * geom_bar(stat = "identity", position = "dodge") +
+  * labs(
        x = "Age Group", 
        y = "Frequency",
        fill = "Vaccine Status") +
-  theme_minimal()
+  * theme_minimal()
   
 ## Challenges
 One challenge I encountered during this assignment was trying to render the Quarto document into a PDF but failed to due to a lot of missing LaTeX packages. It was resolved by installing TinyTeX and rendering the document again.
